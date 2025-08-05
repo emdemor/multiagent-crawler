@@ -25,3 +25,6 @@ up: build
 
 down:
 	docker-compose -f $(DOCKER_COMPOSE_FILEPATH) down
+
+lock:
+	uv lock --upgrade && uv sync

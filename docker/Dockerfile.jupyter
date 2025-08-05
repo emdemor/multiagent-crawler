@@ -46,6 +46,18 @@ RUN pip install jlab-enhanced-cell-toolbar
 RUN pip install jupyterlab-spreadsheet-editor
 RUN pip install jupyterlabcodetoc
 
+
+RUN pip install uv
+
+COPY pyproject.toml uv.lock README.md ./
+
+RUN uv sync --frozen
+
+COPY pyproject.toml uv.lock ./
+COPY README.md uv.lock ./
+COPY transparency_agent/ ./transparency_agent/
+
+
 # Configurar diretórios com permissões corretas
 RUN mkdir /project && \
     chown jovyan:jovyan /project && \
@@ -133,12 +145,6 @@ ENV SHELL=/bin/bash
 ENV PYTHONPATH=/project:$PYTHONPATH
 
 
-RUN pip install uv
-COPY pyproject.toml uv.lock ./
-COPY README.md uv.lock ./
-COPY transparency_agent/ ./transparency_agent/
-
-RUN uv sync --frozen --no-dev
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
