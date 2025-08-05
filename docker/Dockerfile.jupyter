@@ -132,10 +132,18 @@ ENV TERM=xterm-256color
 ENV SHELL=/bin/bash
 ENV PATH="/home/jovyan/.local/bin:${PATH}"
 
+# Instalar o Playwright
+RUN pip install playwright
+
+# Instalar browsers do Playwright e dependências com sudo
+RUN playwright install
+RUN playwright install-deps
+
 COPY ./requirements.txt ./
 RUN pip install -r requirements.txt
 
 COPY ./transparency_agent ./transparency_agent
+COPY ./duckduckgo ./duckduckgo
 COPY ./notebooks ./notebooks
 COPY ./README.md ./
 COPY ./pyproject.toml ./

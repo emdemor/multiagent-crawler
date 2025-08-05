@@ -13,7 +13,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 
 [tool.setuptools]
-packages = ["transparency_agent"]
+packages = {find = {}}
 
 [tool.setuptools.dynamic]
 version = {attr = "transparency_agent.__version__"}

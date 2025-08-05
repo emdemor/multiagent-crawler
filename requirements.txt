@@ -7,3 +7,17 @@ python-multipart>=0.0.6
 psycopg2-binary>=2.9.10
 SQLAlchemy>=2.0.42
 redis>=6.2.0
+
+pandas
+loguru
+unidecode
+openai
+litellm
+tokencost
+google-generativeai
+tenacity
+
+fake-useragent
+random-user-agent
+sqlalchemy[asyncio]
+asyncpg
