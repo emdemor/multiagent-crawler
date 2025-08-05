@@ -132,6 +132,18 @@ ENV TERM=xterm-256color
 ENV SHELL=/bin/bash
 ENV PYTHONPATH=/project:$PYTHONPATH
 
+
+RUN pip install uv
+COPY pyproject.toml uv.lock ./
+COPY README.md uv.lock ./
+COPY transparency_agent/ ./transparency_agent/
+
+RUN uv sync --frozen --no-dev
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8888/api || exit 1
+
 EXPOSE 8888
 
 CMD ["jupyter", "lab", "--ip=*", "--port=8888", "--allow-root", "--no-browser", "--notebook-dir=/project", "--NotebookApp.token=''", "--NotebookApp.password=''", "--NotebookApp.default_url='/lab/tree'"]
