@@ -2,7 +2,6 @@
 FastAPI application for Transparency Agent
 """
 
-import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -52,9 +51,7 @@ def create_app() -> FastAPI:
     )
 
     # Include routers
-    app.include_router(
-        transparency.router, prefix="/api/v1/transparency", tags=["transparency"]
-    )
+    app.include_router(transparency.router, prefix="/api/v1/transparency", tags=["transparency"])
 
     # Setup exception handlers
     setup_exception_handlers(app)
