@@ -30,6 +30,11 @@ async def transparency_health():
     return HealthResponse(status="healthy", version="0.1.0")
 
 
+@router.get("/router", response_model=HealthResponse)
+async def agent_router():
+    return HealthResponse(status="healthy", version="0.1.0")
+
+
 @router.post("/process", response_model=TransparencyResponse)
 async def process_transparency_request(
     request: TransparencyRequest,
