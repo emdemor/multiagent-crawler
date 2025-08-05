@@ -1,38 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "transparency-agent"
-version = "0.0.1"
 description = "FastAPI application for transparency agent"
 authors = [
     {name = "Eduardo Morais", email = "emdemor415@gmail.com"}
 ]
+dynamic = ["version", "dependencies"]
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = [
-    "fastapi>=0.104.1",
-    "uvicorn[standard]>=0.24.0",
-    "pydantic>=2.5.0",
-    "pydantic-settings>=2.1.0",
-    "httpx>=0.25.2",
-    "python-multipart>=0.0.6",
-    "psycopg2-binary>=2.9.10",
-    "SQLAlchemy>=2.0.42",
-    "redis>=6.2.0",
-]
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.4.3",
-    "pytest-asyncio>=0.21.1",
-    "pytest-cov>=4.1.0",
-    "black>=23.11.0",
-    "isort>=5.12.0",
-    "flake8>=6.1.0",
-    "mypy>=1.7.1",
-]
+[tool.setuptools]
+packages = ["transparency_agent"]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[tool.setuptools.dynamic]
+version = {attr = "transparency_agent.__version__"}
+dependencies = {file = ["requirements.txt"]}
 
 [tool.black]
 line-length = 120
