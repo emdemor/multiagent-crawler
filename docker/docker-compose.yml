@@ -8,6 +8,8 @@ services:
     ports:
       - "${PORT:-8000}:8000"
     environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
       - DEBUG=${DEBUG:-true}
       - HOST=${HOST:-0.0.0.0}
       - PORT=8000
@@ -43,6 +45,8 @@ services:
     ports:
       - "${JUPYTER_PORT:-8888}:8888"
     environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
       - JUPYTER_ENABLE_LAB=${JUPYTER_ENABLE_LAB:-yes}
       - JUPYTER_TOKEN=${JUPYTER_TOKEN:-}
       - JUPYTER_PASSWORD=${JUPYTER_PASSWORD:-}
