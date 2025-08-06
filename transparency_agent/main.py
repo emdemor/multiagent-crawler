@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from transparency_agent.api.routes import transparency
+from transparency_agent.api.routes.agents import orchestrator, portal_classifier
 from transparency_agent.core.config import get_settings
 from transparency_agent.core.exceptions import setup_exception_handlers
 
@@ -51,7 +51,8 @@ def create_app() -> FastAPI:
     )
 
     # Include routers
-    app.include_router(transparency.router, prefix="/api/v1/transparency", tags=["transparency"])
+    app.include_router(orchestrator.router, prefix="/agent/orchestrator", tags=["orchestrator"])
+    app.include_router(portal_classifier.router, prefix="/agent/classifier", tags=["portal-classifier"])
 
     # Setup exception handlers
     setup_exception_handlers(app)
